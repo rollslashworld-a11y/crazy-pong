@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://ctaxduwc017iu"]
+
+[ext_resource type="Script" uid="uid://d3f5jv3rrbs0g" path="res://Scripts/paddle.gd" id="1_nxw3c"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_rripy"]
+size = Vector2(30, 255)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nxw3c"]
+size = Vector2(30, 255)
+
+[node name="Paddle" type="CharacterBody2D" unique_id=1268504314]
+scale = Vector2(0.5, 0.5)
+motion_mode = 1
+script = ExtResource("1_nxw3c")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=689626797]
+mesh = SubResource("QuadMesh_rripy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=95568417]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_nxw3c")

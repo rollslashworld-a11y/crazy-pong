@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://cc7anqbc21hw5"]
+
+[ext_resource type="Texture2D" uid="uid://d22oosmgsb44m" path="res://Assets/Images/pongbackground.png" id="1_jjgbg"]
+[ext_resource type="Script" uid="uid://b7ig74v5dgsq2" path="res://Scripts/main.gd" id="1_kry3j"]
+[ext_resource type="PackedScene" uid="uid://ctaxduwc017iu" path="res://Scenes/paddle.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://b8ycq8bl0cupl" path="res://Scenes/paddle2.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://4etxcwvlum7m" path="res://Scenes/ball.tscn" id="4_jjvhh"]
+[ext_resource type="AudioStream" uid="uid://8l7ujp2x3adf" path="res://Assets/Sounds/POL-follow-me-short.wav" id="6_21xkr"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_bo1nx"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8gbba"]
+
+[node name="main" type="Node2D" unique_id=1263722262]
+script = ExtResource("1_kry3j")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=28701015]
+position = Vector2(640, 360)
+texture = ExtResource("1_jjgbg")
+
+[node name="Paddle" parent="." unique_id=1268504314 instance=ExtResource("2_bo1nx")]
+position = Vector2(17, 426)
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1144554559]
+
+[node name="UpperBound" type="CollisionShape2D" parent="Walls" unique_id=1206495557]
+shape = SubResource("WorldBoundaryShape2D_bo1nx")
+
+[node name="LowerBound" type="CollisionShape2D" parent="Walls" unique_id=803508814]
+position = Vector2(0, 720)
+shape = SubResource("WorldBoundaryShape2D_8gbba")
+
+[node name="Paddle2" parent="." unique_id=1019240177 instance=ExtResource("3_8gbba")]
+position = Vector2(1269, 398)
+
+[node name="ball" parent="." unique_id=2108239386 instance=ExtResource("4_jjvhh")]
+position = Vector2(640, 341)
+
+[node name="WinLabel" type="Label" parent="." unique_id=1653867037]
+offset_left = 528.0
+offset_top = -11.0
+offset_right = 864.0
+offset_bottom = 130.0
+theme_override_font_sizes/font_size = 50
+text = "YOU WIN
+"
+
+[node name="ResetButton" type="Button" parent="." unique_id=175437985]
+offset_left = 551.0
+offset_top = 51.0
+offset_right = 730.0
+offset_bottom = 104.0
+theme_override_font_sizes/font_size = 32
+text = "Play again?"
+
+[node name="P1Score" type="Label" parent="." unique_id=1757765052]
+offset_left = 211.0
+offset_top = 6.0
+offset_right = 251.0
+offset_bottom = 51.0
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="CPUScore" type="Label" parent="." unique_id=1998906085]
+offset_left = 968.0
+offset_top = 12.0
+offset_right = 1008.0
+offset_bottom = 57.0
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=136606103]
+stream = ExtResource("6_21xkr")
+autoplay = true
+
+[connection signal="goal_scored" from="ball" to="." method="_on_ball_goal_scored"]
+[connection signal="pressed" from="ResetButton" to="." method="_on_reset_button_pressed"]

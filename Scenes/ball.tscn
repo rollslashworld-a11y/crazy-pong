@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://4etxcwvlum7m"]
+
+[ext_resource type="Script" uid="uid://dhxjnt1icawfn" path="res://Scripts/ball.gd" id="1_d60mj"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_25osk"]
+radius = 25.0
+height = 50.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ij5cq"]
+radius = 26.019224
+
+[node name="ball" type="CharacterBody2D" unique_id=2108239386]
+motion_mode = 1
+script = ExtResource("1_d60mj")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1573624104]
+mesh = SubResource("SphereMesh_25osk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=203843053]
+shape = SubResource("CircleShape2D_ij5cq")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=854490127]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
